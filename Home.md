@@ -1,6 +1,6 @@
 - [Overview](https://github.com/garrettdimon/reviewer/wiki/Overview)
-  - What is Nudger and what can it do?
-  - How does Nudger help?
+  - What is Reviewer and what can it do?
+  - How does Reviewer help?
   - Philosophy & Priorities
 - [Usage](https://github.com/garrettdimon/reviewer/wiki/Usage)
   - Basic
