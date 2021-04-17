@@ -2,6 +2,10 @@
   - What is Nudger and what can it do?
   - How does Nudger help?
   - Philosophy & Priorities
+- [Usage](https://github.com/garrettdimon/reviewer/wiki/Usage)
+  - Basic
+  - Tags
+  - Targets
 - [Tools & Recipes](#)
   - Linters/Formatters
   - Automated Testing & Coverage
@@ -24,10 +28,6 @@
   - Commands
   - Environment Variables
   - Command Options/Flags
-- [Usage](#)
-  - Basic
-  - Tags
-  - Targets
 - [Contributing](#)
   - Discussion
   - Issues
