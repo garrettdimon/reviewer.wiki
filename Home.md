@@ -1,8 +1,8 @@
-- [Overview](#)
+- [Overview](https://github.com/garrettdimon/reviewer/wiki/Overview)
   - What is Nudger and what can it do?
   - How does Nudger help?
   - Philosophy & Priorities
-- [Tools Ecosystem](#)
+- [Tools & Recipes](#)
   - Linters/Formatters
   - Automated Testing & Coverage
   - Dependency Audits
