@@ -1,5 +1,23 @@
 Some insight on the big picture and motivation behind Reviewer.
 
+An example is the easiest place to start. If your project has a handful of commands for reviewing/formatting/testing your code, you could run each command individually, maybe write a shell script, or just use reviewer.
+
+```
+# Say you have a handful of commands you'd like to run regularly...
+yarn audit --level moderate
+bundle exec bundle-audit check --no-update
+bundle exec rubocop --parallel
+bundle exec erblint --lint-all --enable-all-linters
+yarn stylelint .
+yarn eslint .
+bundle exec rake notes
+
+# Or with reviewer...
+rvw
+```
+
+There's some configuration involved to get there, but Reviewer aims to keep it relatively simple, and, most importantly, aims to ensure that the up-front investment in configuration pays for itself time and again.
+
 ## What is Reviewer and what does it do?
 
 We have access to so many great tools to help us write better code with less effort. Linters. Formatters. Static analysis. Dependency audits. Automated tests. Test coverage. Documentation generators. Documentation coverage. Code smells. And so much more.
@@ -18,29 +36,15 @@ Reviewer is one of those tools where the benefits are difficult to appreciate un
 
 Before setting up Reviewer, a team may have a variety of commands that are run infrequently or inconsistently. Some of those commands run in CI. Some are run by developers at the command-line. And some might be run on pull requests. Moreover, if you wanted to run all of them, the output is overwhelming--even when they don't find issues.
 
-Moreover, some of those commands also have options to auto-correct issues. So to benefit from that, you have to remember whether the flag is `--write`, `--fix`, `--auto-correct`, or something else. And that's just the flags for auto-correcting.
+And some of those commands have options to auto-correct issues. So to benefit from that, you have to remember whether the flag is `--write`, `--fix`, `--auto-correct`, or something else. And that's just the flags for auto-correcting.
 
-If you want to run those commands on just a subset of files, you have to remember the unique syntax for each command to only look at a certain set of files, and then you have to type out the path for those files for each command.
-
-Let's look at some before and after examples.
-
-```
-# Say you have a handful of commands you'd like to run regularly...
-yarn audit --level moderate
-bundle exec bundle-audit check --no-update
-bundle exec rubocop --parallel
-bundle exec erblint --lint-all --enable-all-linters
-yarn stylelint .
-yarn eslint .
-bundle exec rake notes
-
-# Or with reviewer...
-review
-```
+And, if you just want to review certain files, you would need to know the right syntax to pass the collection of files to each command in the format it needs, and then you have to type out the path for those files for each command.
 
 And it's smart too. When a command fails, it stops and shows you just that one problem. Since commands are defined in order, it won't waste your time trying to run later commands if the earlier critical commands fail.
 
-Or maybe you just want a specific subset of commands.
+We already looked at the most basic example above, so let's look at some of the convenience Reviewer brings.
+
+You can run all of Reviewer, but sometimes you just want a specific subset of commands.
 
 ```
 # Audit your dependencies with...
@@ -48,7 +52,10 @@ yarn audit --level moderate
 bundle exec bundle-audit check --no-update
 
 # Or, assuming they're tagged as `dependencies` in your configuration...
-review --tags dependencies
+rvw --tags dependencies
+
+# Or, assuming Reviewer doesn't find any tools or keywords matching `dependencies`...
+rvw dependencies
 ```
 
 Or when you want to use the formatter options...
@@ -61,10 +68,13 @@ yarn stylelint --fix .
 yarn eslint --fix .
 
 # Or with reviewer, you could run...
-review --format
+fmt
 
 # Or maybe just the formatters for the front-end code...
-review --format --tags frontend
+fmt --tags frontend
+
+# Or, assuming Reviewer doesn't find any tools or keywords matching `frontend`...
+fmt frontend
 ```
 
 Or you could even focus on a subset of files across all of the commands...
@@ -77,15 +87,15 @@ reek ./app/models/**/*.rb
 rubocop ./app/models/**/*.rb
 
 # Or tell Reviewer to focus on a certain file type...
-review --targets rb
+rvw --files rb
 
 # Or use one of the magic keywords...
-review --targets staged
+rvw staged
 ```
 
-To put it all together, you could run `review --tags ci` during continuous integration and `review --tags precommit --targets staged` in a pre-commit hook. And you can be confident it will run the way you've configured it with the same options everywhere.
+To put it all together, you could run `review --tags ci` during continuous integration and `review --tags precommit --files staged` in a pre-commit hook. And you can be confident it will run the way you've configured it with the same options everywhere.
 
-Or, while you're developing, you could frequently run reek, flay, and flog against a single file with. `review --tags quality --targets ./app/model/user.rb`
+Or, while you're developing, you could frequently run reek, flay, and flog against a single file with. `review --tags quality --files ./app/model/user.rb`
 
 Reviewer strives to remove the friction of using these great tools and makes it easier to remember the commands, faster to type them, more consistent to use across contexts, and faster to execute by making it easier to run on fewer files.
 
