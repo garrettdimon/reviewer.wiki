@@ -1,8 +1,25 @@
-Some insight on the big picture and motivation behind Reviewer.
+*Reviewer reduces the friction of using multiple automated code review tools so you can use them more frequently and consistently.*
 
+Reviewer is *not* a tool for automating or scripting work. Essentially, if you use tools that scan your code and provide a result, grade, or output to help you improve that code, then Reviewer can help make it easier to use those tools together.
+
+# How does it work?
+Reviewer acts as wrapper around your code-review-based tools and helps you:
+
+- Use code review tools more frequently and consistently with shorter and easier-to-remember commands and options.
+- Type less by using a shorter command that handles how to run all of your configured tools.
+- Reduce the need to remember the syntax and options for different commands.
+- Streamline setup of code review tools for new team members or new machines.
+- Separate code review tools from your project repositories so they can more easily be standardized across an organization and aren't inconsistently applied and updated across multiple repositories.
+- Use more code review tools without worrying about them becoming collectively cumbersome or imposing because you can enable or disable individual tools any time.
+- Run different sets of tools in different contexts. You can configure dozens of tools, run six of them in development, two in continuous integration, all of them before a pull request, or just a single tool on-demand. Or none at all.
+- Keep an eye on individual and collective tool performance so you're able to make more informed decisions about which tools to run in which context.
+- More easily run tools on subsets of files without needing to remember the flags and syntax for specifying files for each command.
+- Improve code faster by silencing all output when a tool returns a passing score and only showing the output when a tool fails or you explicitly request to see it.
+
+# A Quick Preview
 An example is the easiest place to start. If your project has a handful of commands for reviewing/formatting/testing your code, you could run each command individually, maybe write a shell script, or just use reviewer.
 
-```
+```shell
 # Say you have a handful of commands you'd like to run regularly...
 yarn audit --level moderate
 bundle exec bundle-audit check --no-update

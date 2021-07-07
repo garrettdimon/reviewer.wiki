@@ -1,6 +1,6 @@
 2021-07-07 - Reviewer is currently a work-in-progress and not ready for daily use. It's far enough along that it's being used in its own development, but thus far, very little consideration has been given to ensuring it works seamlessly in different environments.
 
-- [About](https://github.com/garrettdimon/reviewer/wiki/Overview)
+- [Overview](https://github.com/garrettdimon/reviewer/wiki/Overview)
   - What is Reviewer and what can it do?
   - How does Reviewer help?
   - Philosophy & Priorities
@@ -11,7 +11,7 @@
   - Core Command
   - Tags
   - Targets
-- [Configuration](#)
+- [Configuration](https://github.com/garrettdimon/reviewer/wiki/Configuration)
   - Order/Priority
   - Configuration File
   - Structure for Commands
@@ -22,7 +22,7 @@
   - Commands
   - Environment Variables
   - Command Options/Flags
-- [Tools & Recipes](#)
+- [Recipes for Popular Tools](https://github.com/garrettdimon/reviewer/wiki/Recipes)
   - Linters/Formatters
   - Automated Testing & Coverage
   - Dependency Audits
