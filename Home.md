@@ -1,22 +1,16 @@
-- [Overview](https://github.com/garrettdimon/reviewer/wiki/Overview)
+2021-07-07 - Reviewer is currently a work-in-progress and not ready for daily use. It's far enough along that it's being used in its own development, but thus far, very little consideration has been given to ensuring it works seamlessly in different environments.
+
+- [About](https://github.com/garrettdimon/reviewer/wiki/Overview)
   - What is Reviewer and what can it do?
   - How does Reviewer help?
   - Philosophy & Priorities
-- [Usage](https://github.com/garrettdimon/reviewer/wiki/Usage)
-  - Basic
-  - Tags
-  - Targets
-- [Tools & Recipes](#)
-  - Linters/Formatters
-  - Automated Testing & Coverage
-  - Dependency Audits
-  - Code Complexity
-  - Security Static Analysis
-  - Documentation
-  - Notes: TODO, FIXME, OPTIMIZE
 - [Installation](#)
   - Adding a Gem to a Project
   - Command-line without Adding to a Project
+- [Basic Usage](https://github.com/garrettdimon/reviewer/wiki/Usage)
+  - Core Command
+  - Tags
+  - Targets
 - [Configuration](#)
   - Order/Priority
   - Configuration File
@@ -28,6 +22,14 @@
   - Commands
   - Environment Variables
   - Command Options/Flags
+- [Tools & Recipes](#)
+  - Linters/Formatters
+  - Automated Testing & Coverage
+  - Dependency Audits
+  - Code Complexity
+  - Security Static Analysis
+  - Documentation
+  - Notes: TODO, FIXME, OPTIMIZE
 - [Contributing](#)
   - Discussion
   - Issues
