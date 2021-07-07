@@ -7,10 +7,6 @@
 - [Installation](#)
   - Adding a Gem to a Project
   - Command-line without Adding to a Project
-- [Basic Usage](https://github.com/garrettdimon/reviewer/wiki/Usage)
-  - Core Command
-  - Tags
-  - Targets
 - [Configuration](https://github.com/garrettdimon/reviewer/wiki/Configuration)
   - Order/Priority
   - Configuration File
@@ -22,6 +18,10 @@
   - Commands
   - Environment Variables
   - Command Options/Flags
+- [Basic Usage](https://github.com/garrettdimon/reviewer/wiki/Usage)
+  - Core Command
+  - Tags
+  - Targets
 - [Recipes for Popular Tools](https://github.com/garrettdimon/reviewer/wiki/Recipes)
   - Linters/Formatters
   - Automated Testing & Coverage
