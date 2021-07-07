@@ -1,8 +1,29 @@
-There's an abundance of truly great tools to help improve your codebase, but it's tough to remember all of the right parameters and options for each. And even then, it's a lot of typing.
+# Why use Reviewer?
+If it's not immediately clear how Reviewer can help, you're in the right place. So if you're curious but not sure if it's worth your time, you're in the right place. Depending on your familiarity or experience with code review tools, it maybe worth addressing the value of those tools before we talk about Reviewer.
 
-I'm working on something to help make it easier and more natural to put all of these great tools to work together in a way that scales even if you have a dozen tools to run against your codebase, and even if you run some tools in one context and other tools in another context.
+## Why use automated code review tools?
+If you're already familiar with and sold on automated code review tools, then you can skip down to the next section. If not, let's talk in broad strokes about the benefits of using them.
 
-They'll consistently apply their correct configurations and make it friction-less to keep your code in tip-top shape.
+When writing software, [the sooner you catch (and fix) problems, the cheaper it is.](https://sifterapp.com/academy/overview/quality/) In fact, this holds so true, that one could argue increasing the quality of code is effectively free. (To a point of course.)
+
+And there's a plethora of modern automated tools that can facilitate catching problems incredibly early in the development process in a very efficient manner. And the vast majority of these tools are open source and readily available. And for the most part, they're reasonably straightforward to use.
+
+So instead of trudging through your code for every bug, you let the machines proactively keep an eye on your code so they can alert you to issues sooner. For many types of problems, not only are the machines faster at finding problems, but they're more accurate as well. You save time and money, and the quality of your software increases.
+
+In some cases, the automated tools can not only find issues but also automatically correct some classes of issues without any effort on your part. Again, you save time and money while your software quality improves.
+
+The only drawback is that the tools take a little time to setup, some effort to keep them current, and they can occasionally be a little cumbersome or over-bearing in the wrong contexts.
+
+That's where Reviewer comes in.
+
+## Why add Reviewer to the mix?
+With so many truly great tools to help improve your codebase, it's a shame not to make the most of them. Unfortunately, with so many different tools it's tough to remember all of the right parameters and options for each. And even if you can remember every single option for every tool, it's a lot of typing. And more typing not only means more time but more risk of typos.
+
+Reviewer changes the equation a bit and provides a streamlned approach to managing and running all of these amazing tools so you don't have to have a perfect memory or type a dozen commands every time you want the computer to review your code.
+
+Reviewer strives to make it easier and more natural to put all of these great tools to work together in a way that scales even if you have a dozen tools to run against your codebase, and even if you run some tools in one context and other tools in another context.
+
+They'll consistently apply their correct configurations and make it friction-less to keep your code in tip-top shape. But enough hype, let's talk examples.
 
 What if, instead of...
 
@@ -67,13 +88,13 @@ Then sometimes you may just want one tool, and you want it to run with the corre
 But then other times you want to run multiple tools, but not all of them, so what if you could easily run subsets of those tools in different contexts?
 
 ```shell
-> rvw security # Only run the tools that check for security issues
-> rvw syntax   # Only run the tools that review syntax
-> rvw ruby     # Only run the tools that review ruby code
-> rvw ci       # Only run the tools you need for Continuous Integration
-> rvw pr       # Only run the tools you want for a new Pull Request
-> rvw fast     # Only run the tools you've tagged as 'fast'
-> rvw slow     # Only run the tools you've tagged as 'slow' so you can easily run them less frequently
+> rvw security # Zero-in on security issues
+> rvw syntax   # Only run syntax tools when you're cleaning up
+> rvw ruby     # Only run ruby tools if that's all you're working on
+> rvw ci       # Keep CI fast by only running critical tools
+> rvw pr       # Run the tools that ensure you're ready to open a pull request
+> rvw fast     # Fast tools can be run with reckless abandon
+> rvw slow     # Easily run painfully slow tools less frequently
 ```
 
 And sometimes it's handy to only review specific files or sets of files without having to remember each tool's unique syntax for specificying files:
@@ -87,8 +108,8 @@ And sometimes it's handy to only review specific files or sets of files without 
 Or for those times you only want to review a file based on its state:
 
 ```shell
-> rvw staged    # Run all the relevant tools against your staged files
-> rvw untracked # Run all the relevant tools against your untracked files
+> rvw staged    # Only review staged files
+> rvw untracked # Review all of your untracked files
 ```
 
 Or you may even want to mix and match capabilities:

@@ -41,6 +41,7 @@ Here's a quick example to show the big picture before diving into each configura
     home: https://example.com
     install: https://example.com/install
     ignore_syntax: https://example.com/ignore
+    disable_syntax: https://example.com/disable
   commands:
     install: 'bundle install tool'
     prepare: 'bundle exec tool update'
@@ -96,17 +97,22 @@ There are specific keys to use for different link types:
 - `home:` links to the tool's home page
 - `install:` links to the tool's installation instructions for when the system reports that a command is missing. If you have customized installation instructions for your setup, you can of course link to that instead.
 - `ignore_syntax:` links to the tool's documenation for the proper syntax to ignore a specific piece of code.
+- `disable_syntax:` links to the tool's documentation for fully disabling specific rules so they don't need to be ignored.
 
 For instance, in the case where you run reviewer, but the system can't find the necessary command, it displays a link to the tool's home page and installation instructions if they're present in the configuration.
 
 ```
-Missing · A tool that isn't installed.
-$ bundle exec missing > /dev/null
+Missing · It's missing!
 Failure · Missing executable for 'Missing'
-  Installation Command:
-  bundle exec gem install missing
-  Installation Help:
-  https://example.com/missing/install
+
+Reviewer ran this command:
+bundle exec missing > /dev/null
+
+Try installing the tool:
+bundle exec gem install missing
+
+Read the installation guidance:
+https://example.com/docs/install
 ```
 
 ## Commands
