@@ -6,7 +6,7 @@ Everyone interacting in the Reviewer project's codebases, issue trackers, chat r
 # Get Familiar with Reviewer's Philosophy
 Reviewer could potentially be pulled in countless directions, so these basic guidelines can help provide some context for adding or improving functionality. They're open for discussion and evolution, but they represent the lense through which ideas are evaluated.
 
-- **Reduce friction.** Reviewer's only job is to unify a collection of disparate commands so they're easier to use more frequently.
+- **Reduce friction?** Reviewer's only job is to unify a collection of disparate commands so they're easier to use more frequently.
 - **Be fast to be frequent.** Being easier to use is only half the battle. If it's slow, it won't be run.
 - **Stay out of the way.** Using Reviewer should never slow or block releases unless the team using it wants it to.
 - **Do one thing at a time.** Reviewer streamlines using multiple tools, but people can only fix one problem at a time. When it finds a problem, it stops immediately so you can fix it.

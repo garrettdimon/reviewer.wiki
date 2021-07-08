@@ -100,17 +100,17 @@ There are specific keys to use for different link types:
 - `ignore_syntax:` links to the tool's documenation for the proper syntax to ignore a specific piece of code.
 - `disable_syntax:` links to the tool's documentation for fully disabling specific rules so they don't need to be ignored.
 
-For instance, in the case where you run reviewer, but the system can't find the necessary command, it displays a link to the tool's home page and installation instructions if they're present in the configuration.
+For instance, in the case where you run reviewer, but the system can't find the necessary executable, it displays a link to the tool's home page and installation instructions if they're present in the tool's configuration.
 
 ```
-Missing · It's missing!
-Failure · Missing executable for 'Missing'
+Tool · This is a tool without the command installed
+Failure · Tool executable for 'missing_tool'
 
 Reviewer ran this command:
-bundle exec missing > /dev/null
+bundle exec missing_tool > /dev/null
 
 Try installing the tool:
-bundle exec gem install missing
+bundle exec gem install missing_tool
 
 Read the installation guidance:
 https://example.com/docs/install
@@ -119,7 +119,7 @@ https://example.com/docs/install
 ## Commands
 Commands are the core element of Reviewer, and there are several types:
 
-- `prepare:` allows for tools that may need an extra step to fetch current data before running. Bundler Audit's `bundle-audit update` is a good example of where this comes in handy. It will always be run before the `review` or `format` command.
+- `prepare:` allows for tools that may need an extra step to fetch current data before running. Bundler Audit's `bundle-audit update` is a good example of where this comes in handy. It will run before the `review` command if it hasn't been run in the previous 6 hours. Otherwise, Reviewer assumes that it's fresh enough and skips it to enable faster runs.
 - `install` makes it easier for someone to install a missing tool. It's never directly executed by Reviewer. Instead, if a command seems to be missing, it's displayed by Reviewer to save you from having to look up the precise command for installation. In cases where installation is more complex, leave it out and let the `install` link show the way.
 - `review` is the only required command and will be the main command run by Reviewer. It's best to keep it pared down to the absolute minimum command necessary. If you have environment variables or flags you'd like to use every time, they can be configured separately. (More on that below.)
 - `format` allows for tools like linters that can auto-correct issues. Like the `review` command, it's best to keep it to the bare minimum command and configure flags and environment variables separately.
