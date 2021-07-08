@@ -17,11 +17,12 @@ While it may seem obvious, here's a rough outline for a good approach to orderin
 1. Dependency Audits
 2. Unit Test Suite/Coverage
 3. System/Integration Test Suite/Coverage
-4. Security Audits
+4. Code Complexity Audits
+4. Security Static Analysis
 5. Accessibility Audits
 6. Performance Testing
-7. Lingering TODO/NOTE/FIXME Cleanup
-8. Linters/Syntax
+7. Lingering TODO/NOTE/FIXME/OPTIMIZE Cleanup
+8. Linters/Formatters
 9. Documentation Quality
 
 With that sequence, you can be fairly confident you won't be fixing problems that are actually downstream effects of upstream problems. Of course, you may not be using tools in all of those categories, but hopefully it provides some big picture food for thought.
