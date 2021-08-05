@@ -5,6 +5,22 @@ TODO
 - Local/Personal
 - Project/Repo
 
+# A Quick Summary
+Reviewer exists to make it seamless for you to use a variety of code quality tools without having to remember individual quirks or worry about typos on long commands.
+
+The configuration serves to support up to six key types of commands for each tool. Not all are required, but filling out more of them provides more super-powers.
+
+- `install`
+- `prepare`
+- `review`
+- `format`
+- `serve`
+- `generate`
+
+The primary idea is that instead of remembering or typing a lengthy cryptic command for each of these, you can specify your command once, and then all of your tools have the same command-line interface. Moreover, because they have the same interface, Reviewer can easily run commands individually or in automated batches.
+
+All of the rest of the configuration helps support how the commands work and what information Reviewer presents if a tool fails. That all makes it much easier to keep moving seamlessly when Reviewer catches something you need to fix.
+
 # Order Matters
 The order in which you configure the tools in the YAML file will determine the order in which Reviewer executes the tools. This is a core design principle behind Reviewer's implementation for several reasons.
 
@@ -48,12 +64,15 @@ Here's a quick example to show the big picture before diving into each configura
     prepare: 'bundle exec tool update'
     review: 'bundle exec tool'
     format: 'bundle exec tool --format'
+    serve: 'bundle exec tool server && open http://192.168.0.1:8000/tool'
+    generate:
+    publish:
     quiet_option: '--quiet'
     max_exit_status: 1
-   env:
-     report: false
-   flags:
-     format: json
+  env:
+    report: false
+  flags:
+    format: json
 ```
 The only truly required configuration option is the `review` command entry. So if you want to try out a new tool without investing too much time in the initial configuration, you could use something as simple as the following and then fill in the other values if you decide to use it long-term.
 ```yaml
@@ -123,6 +142,8 @@ Commands are the core element of Reviewer, and there are several types:
 - `install` makes it easier for someone to install a missing tool. It's never directly executed by Reviewer. Instead, if a command seems to be missing, it's displayed by Reviewer to save you from having to look up the precise command for installation. In cases where installation is more complex, leave it out and let the `install` link show the way.
 - `review` is the only required command and will be the main command run by Reviewer. It's best to keep it pared down to the absolute minimum command necessary. If you have environment variables or flags you'd like to use every time, they can be configured separately. (More on that below.)
 - `format` allows for tools like linters that can auto-correct issues. Like the `review` command, it's best to keep it to the bare minimum command and configure flags and environment variables separately.
+- `serve` supports tools that can serve reports locally and is especially handy when they have live reloading options
+- `generate` lets you specify a version of the command to generate a static report locally. It will frequently be very similar to the review command but with different flags related to generating and formatting a report. For some tools, `generate` and `review` may implicitly be the same thing if they always generate a report locally as a side effect. In those cases, you may want to have `review` explicitly skip generating output to improve performance or avoid wasting disk space.
 
 As you might expect, when using the `rvw` command, Reviewer will look to the `review` command entry, and when using the `fmt` command, Reviewer will look for the `format` command entry. If a tool doesn't have an entry for the `format` command, it won't be run at all when formatting.
 
